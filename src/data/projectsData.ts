@@ -2,6 +2,7 @@ import leadEnrichmentImg from "../assets/images/regenerated_image_1785600329065.
 import aiVoiceImg from "../assets/images/regenerated_image_1785404501451.png";
 import aiAssistantImg2 from "../assets/images/regenerated_image_1785404504001.png";
 import customerTriageImg from "../assets/images/regenerated_image_1785600326680.png";
+import dealershipMessengerImg from "../assets/images/dealership_messenger_agent.jpg";
 
 export interface ProjectStep {
   title: string;
@@ -338,6 +339,73 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       { image: "/img/8.png", description: "At the end of each day, the system automatically compiles a comprehensive daily digest, summarizing the total number of leads captured and categorized." },
       { image: "/img/7.png", description: "This data is automatically recorded into a 'Day Summary' spreadsheet, creating a reliable historical log of daily lead performance." },
       { image: "/img/9.png", description: "A complete report is simultaneously routed to a dedicated Slack channel, giving the entire team an instant overview of the day's metrics to track progress against KPIs and strategic goals." }
+    ]
+  },
+  {
+    id: "dealership-messenger-ai-agent",
+    title: "Dealership Messenger AI Sales Agent",
+    subtitle: "with Live Google Sheets Stock Grounding & Multilingual Support",
+    tagline: "Automates Facebook Messenger inquiries for a motorcycle dealership with real-time stock lookups, strict data boundaries, and natural English, Tagalog, and Bisaya replies.",
+    category: "AI AGENTS",
+    tags: ["n8n", "Facebook Messenger API", "Google Sheets", "OpenRouter", "AI Agent"],
+    thumbnail: dealershipMessengerImg,
+    images: [
+      dealershipMessengerImg
+    ],
+    videoDemo: "https://player.vimeo.com/video/1250543422?title=0&byline=0&portrait=0&badge=0&autopause=0&dnt=1",
+    overview: "An n8n-powered Facebook Messenger AI sales and customer-service agent built for a motorcycle dealership. On every incoming message, the workflow acknowledges Meta immediately, fetches a fresh snapshot of the dealership's README and live Units inventory from Google Sheets, and replies naturally in English, Tagalog/Taglish, or Bisaya/Cebuano while maintaining per-customer conversation memory.",
+    challenge: "Dealership pages receive high volumes of repetitive Messenger inquiries about unit availability, colors, pricing, promos, and financing in mixed local languages. Manual replies are slow and inconsistent, while naive AI bots risk hallucinating stock, leaking internal sheets, or outputting broken markdown in Messenger.",
+    solution: "Built an automated Messenger assistant in n8n that connects directly to the dealership's Google Sheets. On every incoming message, it pulls a fresh read-only copy of the store info and live unit inventory, remembers each customer's conversation, and replies in clean plain text matching their language—offering alternatives when a model is sold out and smoothly handing off financing or personal inquiries to branch staff.",
+    results: "Delivers 24/7 instant responses in English, Taglish, and Bisaya with zero stale inventory data—updating a single Google Sheet immediately reflects in live customer replies while keeping private customer and lead tabs completely isolated from the AI.",
+    tools: ["n8n", "Meta Graph API", "Google Sheets", "OpenRouter", "LangChain AI Agent"],
+    featured: false,
+    date: "2026-11",
+    stages: [
+      {
+        stageNumber: 1,
+        stageTitle: "STAGE 1: META WEBHOOK VERIFICATION & FAST ACK",
+        steps: [
+          {
+            title: "Step 1: Dual-Method Webhook Listener",
+            description: "Handles Meta's GET verification handshake and immediately returns HTTP 200 on POST message events to prevent webhook retries.",
+            details: [
+              "Verify-token validation & challenge response",
+              "Instant acknowledgment before AI processing",
+              "Batch loop over incoming Messenger events"
+            ]
+          }
+        ]
+      },
+      {
+        stageNumber: 2,
+        stageTitle: "STAGE 2: LIVE GOOGLE SHEETS KNOWLEDGE SNAPSHOT",
+        steps: [
+          {
+            title: "Step 2: Real-Time README & Stocks Fetch",
+            description: "Fetches the dealership's README and Units tabs fresh for every message and tags each tab as OK, EMPTY, or UNAVAILABLE for graceful degradation.",
+            details: [
+              "Zero stale cache — sheet edits go live instantly",
+              "Scoped strictly to README and Units tabs only",
+              "Resilient fallback if one tab is temporarily unavailable"
+            ]
+          }
+        ]
+      },
+      {
+        stageNumber: 3,
+        stageTitle: "STAGE 3: MULTILINGUAL AI AGENT & MESSENGER DELIVERY",
+        steps: [
+          {
+            title: "Step 3: Context-Aware Reply & Graph API Dispatch",
+            description: "Generates a concise, plain-text response in the customer's language using per-sender memory and a read-only knowledge tool, then sends it via Facebook Graph API.",
+            details: [
+              "Per-sender 6-turn conversation memory",
+              "Natural English, Tagalog/Taglish & Bisaya/Cebuano mirroring",
+              "Proactive alternatives for Sold Out / Incoming units"
+            ]
+          }
+        ]
+      }
     ]
   }
 ];

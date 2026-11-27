@@ -100,6 +100,12 @@ Automatically captures leads, analyzes lead quality, drafts AI-powered email res
 **Overview:** This workflow in Zapier automates end-of-day sales reporting by collecting daily lead activity, calculating key sales metrics, generating an AI-powered performance summary, recording the results, and delivering a formatted report to the team through Slack.
 **Tools:** JotForm, Zapier, Google Sheets, Gmail, Slack, Google Drive
 
+### Dealership Messenger AI Sales Agent
+Automates Facebook Messenger inquiries for a motorcycle dealership with real-time stock lookups, strict data boundaries, and natural English, Tagalog, and Bisaya replies.
+
+**Overview:** An n8n-powered Facebook Messenger AI sales and customer-service agent built for a motorcycle dealership. On every incoming message, the workflow acknowledges Meta immediately, fetches a fresh snapshot of the dealership's README and live Units inventory from Google Sheets, and replies naturally in English, Tagalog/Taglish, or Bisaya/Cebuano while maintaining per-customer conversation memory.
+**Tools:** n8n, Meta Graph API, Google Sheets, OpenRouter, LangChain AI Agent
+
 ## Data Analysis Projects (Prior Era)
 
 ### Sales Report Analysis
